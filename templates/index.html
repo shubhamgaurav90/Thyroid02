@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thyroid Disease Predictor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f7f6; }
+        .card { border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .header-bg { background: #007bff; color: white; padding: 20px; border-radius: 15px 15px 0 0; }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="header-bg text-center">
+                        <h2>Thyroid Disease Prediction</h2>
+                        <p>Enter patient medical parameters below</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="/predict" method="post">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Age</label>
+                                    <input type="number" name="age" class="form-control" placeholder="e.g. 45" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Sex (0=F, 1=M)</label>
+                                    <select name="sex" class="form-select">
+                                        <option value="0">Female</option>
+                                        <option value="1">Male</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">TSH Level</label>
+                                    <input type="text" name="tsh" class="form-control" placeholder="e.g. 1.4" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">T3 Level</label>
+                                    <input type="text" name="t3" class="form-control" placeholder="e.g. 2.1" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">TT4 Level</label>
+                                    <input type="text" name="tt4" class="form-control" placeholder="e.g. 100" required>
+                                </div>
+
+                                <input type="hidden" name="on_thyroxine" value="0">
+                                <input type="hidden" name="query_on_thyroxine" value="0">
+                                <input type="hidden" name="antithyroid" value="0">
+                                <input type="hidden" name="sick" value="0">
+                                <input type="hidden" name="pregnant" value="0">
+                                <input type="hidden" name="surgery" value="0">
+                                <input type="hidden" name="i131" value="0">
+                                <input type="hidden" name="query_hypo" value="0">
+                                <input type="hidden" name="query_hyper" value="0">
+                                <input type="hidden" name="lithium" value="0">
+                                <input type="hidden" name="goitre" value="0">
+                                <input type="hidden" name="tumor" value="0">
+                                <input type="hidden" name="hypopit" value="0">
+                                <input type="hidden" name="psych" value="0">
+                                <input type="hidden" name="tsh_meas" value="1">
+                                <input type="hidden" name="t3_meas" value="1">
+                                <input type="hidden" name="tt4_meas" value="1">
+                                <input type="hidden" name="t4u_meas" value="1">
+                                <input type="hidden" name="t4u_val" value="0.95">
+                                <input type="hidden" name="fti_meas" value="1">
+                                <input type="hidden" name="fti_val" value="106">
+
+                                <div class="col-12 text-center mt-4">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">Predict Result</button>
+                                </div>
+                            </div>
+                        </form>
+
+                        {% if prediction_text %}
+                        <div class="alert alert-{{ alert_class }} mt-4 text-center">
+                            <h4>{{ prediction_text }}</h4>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
